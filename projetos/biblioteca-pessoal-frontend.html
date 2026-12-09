@@ -134,10 +134,22 @@
       </div>
 
       <div class="detail-section">
+        <h2>O que foi implementado</h2>
+        <ul class="detail-list">
+          <li>Páginas renderizadas no servidor e enriquecidas com JavaScript puro (Fetch) nas interações dinâmicas</li>
+          <li>Refresh automático do token: ao receber 401, o cliente renova o token e refaz a requisição sem o usuário perceber</li>
+          <li>Configuração por variáveis de ambiente (<code>.env.example</code>, <code>config/settings.py</code>)</li>
+          <li>CI no GitHub Actions: a cada push na <code>main</code> e em cada pull request, roda os testes do Django (<code>manage.py test</code>)</li>
+        </ul>
+      </div>
+
+      <div class="detail-section">
         <h2>Estrutura do projeto</h2>
         <ul class="detail-list">
           <li><code>books_ui/</code> - app Django com as views e a lógica de apresentação do acervo</li>
+          <li><code>books_ui/api_client.py</code> - cliente HTTP da API, com envio do token e refresh automático</li>
           <li><code>templates/</code> - templates server-side renderizados pelo Django</li>
+          <li><code>static/</code> - CSS com design tokens</li>
           <li><code>config/</code> - configurações do projeto Django</li>
           <li><code>Dockerfile</code> e <code>docker-compose.yml</code> - containerização, alinhada à mesma abordagem do
             backend</li>

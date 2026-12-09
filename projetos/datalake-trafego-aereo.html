@@ -98,6 +98,15 @@
         <li>Camada Silver com arquivos particionados por data, prontos para consultas analíticas</li>
       </ul>
     </div>
+    <div class="detail-section">
+      <h2>Robustez e qualidade</h2>
+      <ul class="detail-list">
+        <li>Ingestão resiliente: logs estruturados, retry com backoff e timeout configurável na API, com coleta a cada 60 s para respeitar o limite da API anônima</li>
+        <li>Consumidor em lotes (1.000 mensagens ou 30 s) com até 5 tentativas; esgotadas, o lote vai para o tópico <code>opensky.dlq</code></li>
+        <li>Offset commitado só após gravar no MinIO ou no DLQ, para que nenhuma mensagem se perca em silêncio</li>
+        <li>7 testes unitários cobrindo a leitura dos eventos do Debezium e o processamento dos lotes</li>
+      </ul>
+    </div>
     <div class="callout">
       🔧 Os próximos passos do roadmap incluem adicionar Apache Iceberg + Trino para consultas SQL nativas sobre o Data Lake, e construir dashboards no Apache Superset apontando para as camadas Silver/Ouro.
     </div>
