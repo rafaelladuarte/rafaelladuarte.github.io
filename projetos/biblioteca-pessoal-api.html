@@ -27,7 +27,7 @@
     <p class="detail-tagline">API em FastAPI para gerenciamento de biblioteca pessoal, com autenticação JWT, RBAC e modelagem de dados em Star Schema.</p>
     <div class="detail-meta">
       <div><div class="label">Status</div><div class="value">Em produção</div></div>
-      <div><div class="label">Stack</div><div class="value">Python 3.13 · FastAPI · PostgreSQL 16 · SQLAlchemy · Alembic · Docker</div></div>
+      <div><div class="label">Stack</div><div class="value">Python 3.12 · FastAPI · PostgreSQL 16 · SQLAlchemy · Alembic · Redis · slowapi · Docker</div></div>
       <div><div class="label">Código</div><div class="value"><a href="https://github.com/rafaelladuarte/booktrack-fastapi" style="color:var(--wine-light); border-bottom:1px solid var(--wine-light);" target="_blank" rel="noopener noreferrer">booktrack-fastapi</a></div></div>
     </div>
   </div>
@@ -38,12 +38,12 @@
 
     <div class="detail-section">
       <h2>Contexto</h2>
-      <p>Projeto de estudo prático que foi além de um CRUD simples: uma API para gerenciar biblioteca pessoal, acompanhar progresso de leitura, importar coleções via CSV e gerar análises por gênero, autor e status de leitura - com uma view pública limitada, para que terceiros explorem parte do acervo com segurança. A modelagem de dados segue <strong style="color:var(--ink);">Star Schema</strong>, unindo engenharia de dados com boas práticas de API REST.</p>
+      <p>Projeto de estudo prático que foi além de um CRUD simples: uma API para gerenciar biblioteca pessoal, acompanhar progresso de leitura, importar o acervo a partir de um CSV (por script) e gerar análises por gênero, autor e status de leitura - com uma view pública limitada, para que terceiros explorem parte do acervo com segurança. A modelagem de dados segue <strong style="color:var(--ink);">Star Schema</strong>, unindo engenharia de dados com boas práticas de API REST.</p>
     </div>
 
     <div class="detail-section">
       <h2>Arquitetura</h2>
-      <p>Toda requisição passa pela camada de middleware (autenticação JWT + RBAC) antes de chegar na camada de negócio (Service → Repository). O Redis já está desenhado na arquitetura como camada de cache e rate limiting, mas ainda não foi implementado - por isso aparece tracejado no diagrama.</p>
+      <p>Toda requisição passa pela camada de middleware (autenticação JWT + RBAC) antes de chegar na camada de negócio (Service → Repository). O rate limiting usa slowapi com Redis, que guarda os contadores de requisições.</p>
 
       <div class="flow-diagram">
         <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg">
@@ -71,15 +71,14 @@
           <text x="275" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4e6e8">Service layer</text>
           <text x="275" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4e6e8">Repository</text>
           <line x1="200" y1="170" x2="350" y2="170" stroke="#9c3245" stroke-width="1"/>
-          <text x="275" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4e6e8">CSV import</text>
+          <text x="275" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4e6e8">Rate limit (slowapi)</text>
 
-          <line x1="370" y1="90" x2="418" y2="90" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowbt2)"/>
+          <line x1="370" y1="90" x2="418" y2="90" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrowbt)"/>
           <line x1="370" y1="170" x2="418" y2="170" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrowbt)"/>
 
-          <rect x="420" y="55" width="150" height="70" rx="2" fill="none" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="495" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#9c3245">Redis</text>
-          <text x="495" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9c3245">cache + rate limit</text>
-          <text x="495" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9c3245">(planejado)</text>
+          <rect x="420" y="55" width="150" height="70" rx="2" fill="#9c3245"/>
+          <text x="495" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#ffffff">Redis</text>
+          <text x="495" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#ffffff">rate limiting</text>
 
           <rect x="420" y="140" width="150" height="70" rx="2" fill="#c1596a"/>
           <text x="495" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#ffffff">PostgreSQL 16</text>
@@ -131,7 +130,7 @@
           <line x1="330" y1="80" x2="566" y2="80" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrseq)"/>
           <text x="450" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1c1516">INCR rate:login:IP</text>
           <line x1="570" y1="94" x2="334" y2="94" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrseq)"/>
-          <text x="450" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9c3245">limite OK (5/min)</text>
+          <text x="450" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9c3245">limite OK (10/min)</text>
 
           <line x1="330" y1="112" x2="796" y2="112" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrseq)"/>
           <text x="560" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1c1516">SELECT user + hashed_password</text>
@@ -146,8 +145,8 @@
           <line x1="90" y1="200" x2="326" y2="200" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrseq)"/>
           <text x="210" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1c1516">GET /books?author_id=3</text>
 
-          <line x1="330" y1="216" x2="566" y2="216" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrseq)"/>
-          <text x="450" y="210" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9c3245">GET cache:books (planejado)</text>
+          <line x1="330" y1="216" x2="566" y2="216" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrseq)"/>
+          <text x="450" y="210" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1c1516">INCR rate:usuário (100/min)</text>
 
           <line x1="330" y1="240" x2="796" y2="240" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrseq)"/>
           <text x="560" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1c1516">SELECT com joins (author, publisher, format)</text>
@@ -286,6 +285,12 @@ erDiagram
         <li>CRUD completo de livros com relacionamentos expandidos (autor, editora, formato, categoria)</li>
         <li>Migrações de banco versionadas com Alembic</li>
         <li>Containerização completa com Docker</li>
+        <li>Rate limiting com slowapi + Redis: 10/min no login por IP, 100/min em leitura e 30/min em escrita por usuário</li>
+        <li>Endpoints de leituras (<code>/readings</code>, incluindo o POST), citações (<code>/quotes</code>), autores, categorias (com filtro), propriedades e health check</li>
+        <li>Filtros de livros por autor, estante e status de leitura</li>
+        <li>Importação do acervo real a partir de CSV por script (<code>scripts/migrate_csv_to_db.py</code>), seguro para rodar mais de uma vez</li>
+        <li><code>SECRET_KEY</code> e credenciais lidas de variáveis de ambiente, fora do código</li>
+        <li>33 testes de integração com pytest em 8 arquivos: autenticação, RBAC, rate limit, segurança, livros, categorias, leituras e propriedades</li>
       </ul>
     </div>
 

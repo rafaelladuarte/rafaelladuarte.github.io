@@ -24,10 +24,10 @@
     <a href="../todos-projetos.html" class="detail-back">← voltar aos projetos</a>
     <p class="eyebrow">Big data · Lakehouse</p>
     <h1>Pipeline de Dados de Arboviroses</h1>
-    <p class="detail-tagline">Pipeline para análise de arboviroses no Brasil, integrando dados epidemiológicos e climáticos em uma arquitetura de camadas no Databricks.</p>
+    <p class="detail-tagline">Pipeline em arquitetura Medallion com PySpark e Delta Lake para dados de arboviroses no Brasil. A camada Bronze está pronta; a integração com dados climáticos está planejada.</p>
     <div class="detail-meta">
       <div><div class="label">Status</div><div class="value">Em desenvolvimento</div></div>
-      <div><div class="label">Stack</div><div class="value">PySpark · Databricks · Delta Lake</div></div>
+      <div><div class="label">Stack</div><div class="value">Python · PySpark · Delta Lake · Docker</div></div>
       <div><div class="label">Código</div><div class="value"><a href="https://github.com/rafaelladuarte/arbovirosis-data-pipeline" style="color:var(--wine-light); border-bottom:1px solid var(--wine-light);" target="_blank" rel="noopener noreferrer">arbovirosis-data-pipeline</a></div></div>
     </div>
   </div>
@@ -38,12 +38,12 @@
 
     <div class="detail-section">
       <h2>Contexto</h2>
-      <p>Projeto pessoal para explorar cruzamento de fontes públicas — dados epidemiológicos de arboviroses (dengue, zika, chikungunya) e dados climáticos — sob a hipótese de que variáveis como temperatura e precipitação ajudam a explicar picos de notificação. Foi também uma forma de aprofundar Databricks e Delta Lake em um cenário de dados heterogêneos, fora do contexto de trabalho.</p>
+      <p>Projeto pessoal para explorar cruzamento de fontes públicas — dados epidemiológicos de arboviroses (dengue, zika, chikungunya) e dados climáticos — sob a hipótese de que variáveis como temperatura e precipitação ajudam a explicar picos de notificação. Foi também uma forma de aprofundar Spark e Delta Lake em um cenário de dados heterogêneos, fora do contexto de trabalho.</p>
     </div>
 
     <div class="detail-section">
       <h2>Fluxo da arquitetura</h2>
-      <p>Estrutura em camadas Bronze / Silver / Gold, com as duas fontes (epidemiológica e climática) entrando separadamente na camada bruta e sendo cruzadas apenas na camada Silver, já normalizadas por município e data — evita que inconsistências de uma fonte contaminem a outra antes da hora.</p>
+      <p>Estrutura em camadas Bronze / Silver / Gold. Hoje só os dados epidemiológicos chegam à Bronze. Os dados climáticos, a Silver (onde as duas fontes serão cruzadas por município e data), a Gold e a análise estão planejados e aparecem tracejados no diagrama.</p>
 
       <div class="flow-diagram">
         <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg">
@@ -57,29 +57,32 @@
           <text x="80" y="53" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1c1516">Dados</text>
           <text x="80" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1c1516">epidemiológicos</text>
 
-          <rect x="10" y="140" width="140" height="55" rx="2" fill="#ffffff" stroke="#7a2334" stroke-width="1.5"/>
-          <text x="80" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1c1516">Dados</text>
-          <text x="80" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1c1516">climáticos</text>
+          <rect x="10" y="140" width="140" height="62" rx="2" fill="none" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="80" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9c3245">Dados</text>
+          <text x="80" y="175" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9c3245">climáticos</text>
+          <text x="80" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9c3245">(planejado)</text>
 
           <line x1="150" y1="57" x2="198" y2="95" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrow5)"/>
-          <line x1="150" y1="167" x2="198" y2="120" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrow5)"/>
+          <line x1="150" y1="167" x2="198" y2="120" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow5)"/>
 
           <rect x="200" y="70" width="130" height="80" rx="2" fill="#3d0f18"/>
           <text x="265" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Bronze</text>
           <text x="265" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f4e6e8">raw, separado</text>
 
-          <line x1="330" y1="110" x2="378" y2="110" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrow5)"/>
+          <line x1="330" y1="110" x2="378" y2="110" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow5)"/>
 
-          <rect x="380" y="60" width="150" height="100" rx="2" fill="#7a2334"/>
-          <text x="455" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Silver</text>
-          <text x="455" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f4e6e8">normalização</text>
-          <text x="455" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f4e6e8">cruzamento</text>
+          <rect x="380" y="60" width="150" height="100" rx="2" fill="none" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="455" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#9c3245">Silver</text>
+          <text x="455" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9c3245">normalização</text>
+          <text x="455" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9c3245">cruzamento</text>
+          <text x="455" y="143" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9c3245">(planejado)</text>
 
-          <line x1="530" y1="110" x2="578" y2="110" stroke="#7a2334" stroke-width="1.5" marker-end="url(#arrow5)"/>
+          <line x1="530" y1="110" x2="578" y2="110" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow5)"/>
 
-          <rect x="580" y="70" width="140" height="80" rx="2" fill="#c1596a"/>
-          <text x="650" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Gold</text>
-          <text x="650" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ffffff">Delta Lake</text>
+          <rect x="580" y="70" width="140" height="80" rx="2" fill="none" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="650" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#9c3245">Gold</text>
+          <text x="650" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9c3245">métricas</text>
+          <text x="650" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9c3245">(planejado)</text>
 
           <line x1="720" y1="110" x2="768" y2="110" stroke="#9c3245" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow5)"/>
 
@@ -93,13 +96,27 @@
     <div class="detail-section">
       <h2>O que foi desenvolvido</h2>
       <ul class="detail-list">
-        <li>Estrutura de pipeline em camadas (Bronze, Silver, Gold) sobre Delta Lake</li>
-        <li>Integração de múltiplas fontes de dados — epidemiológicas e climáticas — normalizadas por município e data</li>
+        <li>Ingestão dos microdados do SINAN/DATASUS de Dengue (CSV), Zika (JSON) e Chikungunya (XML), do bucket público do Ministério da Saúde</li>
+        <li>Download em streaming, sem carregar o arquivo em memória, com extração do ZIP e o original preservado na zona <code>landing</code></li>
+        <li>Conversão para tabelas Delta locais, particionadas por ano (coluna <code>ano</code>)</li>
+        <li>Funções compartilhadas em <code>utils/bronze_common.py</code> (sessão Spark com Delta, download, extração e validação); anos definidos pela variável <code>ANOS</code></li>
+        <li>Notebook de validação da ingestão de Dengue e Zika (<code>bronze_validacao_ingestao.ipynb</code>)</li>
+        <li>Ambiente reproduzível em Docker com Spark e JupyterLab</li>
       </ul>
     </div>
 
     <div class="callout">
-      Evolução limitada no momento por restrição de infraestrutura (Databricks em ambiente pessoal tem custo, diferente de um projeto rodando em produção). A camada Gold e a etapa de análise cruzada ainda estão planejadas — deixei isso marcado no diagrama para não passar a impressão de algo pronto.
+      Projeto em andamento: a camada Bronze é o marco 1 concluído. As próximas etapas estão abaixo.
+    </div>
+
+    <div class="detail-section">
+      <h2>Próximos passos</h2>
+      <ul class="detail-list">
+        <li>Marco 2 — Silver: deduplicação, padronização de tipos e join com municípios do IBGE e dados climáticos do INMET (BDMEP)</li>
+        <li>Marco 3 — Gold: taxa de incidência por 100 mil habitantes por semana epidemiológica e correlação clima × casos</li>
+        <li>Marco 4 — Qualidade: testes (pytest + Great Expectations) e dashboard</li>
+        <li>Migração do armazenamento local para S3</li>
+      </ul>
     </div>
 
     <div class="detail-footer-cta" style="margin-top:40px;">
