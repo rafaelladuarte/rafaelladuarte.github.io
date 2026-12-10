@@ -51,13 +51,19 @@ HEAD = """<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}css/style.css">
 </head>
-<body>
-<nav>
+<body id="top">
+<nav aria-label="Principal">
   <div class="wrap">
     <a href="{root}index.html" class="nav-logo">rafaella<span>.duarte</span></a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{root}index.html#sobre">Sobre</a></li>
+      <li><a href="{root}index.html#skills">Habilidades</a></li>
+      <li><a href="{root}index.html#experiencia">Experiência</a></li>
+      <li><a href="{root}index.html#formacao">Formação</a></li>
       <li><a href="{root}index.html#projetos">Projetos</a></li>
-      <li><a href="{root}blog.html">Blog</a></li>
+      <li><a href="{root}blog.html" aria-current="page">Blog</a></li>
+      <li><a href="{root}index.html#contato">Contato</a></li>
     </ul>
   </div>
 </nav>
@@ -66,9 +72,10 @@ HEAD = """<!DOCTYPE html>
 FOOT = """<footer>
   <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
     <span>© {year} Rafaella Duarte</span>
-    <a href="{root}index.html">Voltar à home ↑</a>
+    <a href="#top">Voltar ao topo ↑</a>
   </div>
 </footer>
+<script src="{root}js/nav.js" defer></script>
 </body>
 </html>
 """

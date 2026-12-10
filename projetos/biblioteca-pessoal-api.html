@@ -10,13 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <div class="wrap">
-    <a href="../index.html" class="nav-logo">rafaella<span>.duarte</span></a>
-    <ul class="nav-links"><li><a href="biblioteca-pessoal.html">← Visão geral do projeto</a></li></ul>
-  </div>
+<nav aria-label="Principal">
+	<div class="wrap">
+		<a href="../index.html" class="nav-logo">rafaella<span>.duarte</span></a>
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+		<ul class="nav-links" id="nav-links">
+			<li><a href="../index.html#sobre">Sobre</a></li>
+			<li><a href="../index.html#skills">Habilidades</a></li>
+			<li><a href="../index.html#experiencia">Experiência</a></li>
+			<li><a href="../index.html#formacao">Formação</a></li>
+			<li><a href="../index.html#projetos" aria-current="page">Projetos</a></li>
+			<li><a href="../blog.html">Blog</a></li>
+			<li><a href="../index.html#contato">Contato</a></li>
+		</ul>
+	</div>
 </nav>
 
 <header class="detail-hero">
@@ -306,7 +315,7 @@ erDiagram
 <footer>
   <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
     <span>© 2026 Rafaella Duarte</span>
-    <a href="../index.html">Voltar à home ↑</a>
+    <a href="#top">Voltar ao topo ↑</a>
   </div>
 </footer>
 
@@ -327,5 +336,6 @@ erDiagram
     }
   });
 </script>
+<script src="../js/nav.js" defer></script>
 </body>
 </html>

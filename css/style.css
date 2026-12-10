@@ -20,7 +20,7 @@
 }
 
 *{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;} /* a âncora para logo abaixo do menu fixo (64px) */
 body{
   font-family: var(--body);
   color: var(--ink);
@@ -67,7 +67,25 @@ nav .wrap{
   transition: color .15s ease;
 }
 .nav-links a:hover{color:var(--white);}
-@media (max-width:720px){ .nav-links{display:none;} }
+.nav-links a[aria-current]{color:var(--white); text-decoration:underline 2px var(--wine-light); text-underline-offset:8px;}
+.nav-toggle{
+  display:none; font-family:var(--body); font-size:14px; font-weight:500;
+  color:var(--white); background:none; border:1px solid var(--line-dark);
+  padding:7px 14px; cursor:pointer;
+}
+.nav-toggle:hover{border-color:var(--wine-light);}
+@media (max-width:720px){
+  nav .wrap{position:relative;}
+  .nav-toggle{display:block;}
+  .nav-links{
+    display:none; position:absolute; top:64px; left:0; right:0;
+    flex-direction:column; gap:0; padding:8px 32px 20px;
+    background: rgba(13,10,11,0.97); border-bottom:1px solid var(--line-dark);
+  }
+  nav.is-open .nav-links{display:flex;}
+  .nav-links a{display:block; padding:12px 0; font-size:16px;}
+  .nav-links a[aria-current]{text-decoration:none; color:var(--wine-light);}
+}
 
 /* ============ HERO ============ */
 .hero{

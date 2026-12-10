@@ -18,15 +18,16 @@
 
 <body id="top">
 
-	<nav>
+	<nav aria-label="Principal">
 		<div class="wrap">
 			<a href="index.html" class="nav-logo">rafaella<span>.duarte</span></a>
-			<ul class="nav-links">
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+			<ul class="nav-links" id="nav-links">
 				<li><a href="index.html#sobre">Sobre</a></li>
+				<li><a href="index.html#skills">Habilidades</a></li>
 				<li><a href="index.html#experiencia">Experiência</a></li>
 				<li><a href="index.html#formacao">Formação</a></li>
-				<li><a href="index.html#skills">Skills</a></li>
-				<li><a href="index.html#projetos">Projetos</a></li>
+				<li><a href="index.html#projetos" aria-current="page">Projetos</a></li>
 				<li><a href="blog.html">Blog</a></li>
 				<li><a href="index.html#contato">Contato</a></li>
 			</ul>
@@ -53,8 +54,8 @@
 					<p>Pipeline ponta a ponta de anúncios de imóveis de Uberlândia/MG: coleta paralela com Selenium,
 						camadas bronze/silver/gold, orquestração no Airflow e app web em React.</p>
 					<div class="project-links">
-						<a href="projetos/pipeline-dados-imobiliarios.html">Detalhes →</a>
-						<a href="https://github.com/rafaelladuarte/real-state-data-pipeline" target="_blank" rel="noopener noreferrer">Código →</a>
+						<a href="projetos/pipeline-dados-imobiliarios.html" aria-label="Detalhes: Pipeline de Dados Imobiliários">Detalhes →</a>
+						<a href="https://github.com/rafaelladuarte/real-state-data-pipeline" target="_blank" rel="noopener noreferrer" aria-label="Código: Pipeline de Dados Imobiliários">Código →</a>
 					</div>					</div>
 				</div>
 
@@ -67,8 +68,8 @@
 						<h3>Pipeline de Dados de Tráfego Aéreo em Tempo Real</h3>
 						<p>Captura e replicação de dados de tráfego aéreo em tempo real utilizando Change Data Capture (CDC), com ingestão, processamento e armazenamento em um Data Lake para análise e histórico dos dados.</p>
 						<div class="project-links">
-							<a href="projetos/datalake-trafego-aereo.html">Detalhes →</a>
-							<a href="https://github.com/rafaelladuarte/opensky-cdc-datalake" target="_blank" rel="noopener noreferrer">Código →</a>
+							<a href="projetos/datalake-trafego-aereo.html" aria-label="Detalhes: Pipeline de Dados de Tráfego Aéreo em Tempo Real">Detalhes →</a>
+							<a href="https://github.com/rafaelladuarte/opensky-cdc-datalake" target="_blank" rel="noopener noreferrer" aria-label="Código: Pipeline de Dados de Tráfego Aéreo em Tempo Real">Código →</a>
 						</div>
 					</div>
 				</div>
@@ -83,8 +84,8 @@
 					<p>Pipeline ETL com arquitetura Medallion, ingestão via CSV e API, transformações com dbt, testes de
 						qualidade e modelagem dimensional em Star Schema.</p>
 					<div class="project-links">
-						<a href="projetos/pipeline-dados-vendas.html">Detalhes →</a>
-						<a href="https://github.com/rafaelladuarte/refresco-data-case" target="_blank" rel="noopener noreferrer">Código →</a>
+						<a href="projetos/pipeline-dados-vendas.html" aria-label="Detalhes: Pipeline de Dados de Vendas com Medallion">Detalhes →</a>
+						<a href="https://github.com/rafaelladuarte/refresco-data-case" target="_blank" rel="noopener noreferrer" aria-label="Código: Pipeline de Dados de Vendas com Medallion">Código →</a>
 					</div>					</div>
 				</div>
 
@@ -97,10 +98,10 @@
 					<h3>Assistente de identificação de Aves</h3>
 					<p>Aplicação de RAG para identificação de espécies a partir de descrições textuais, com busca lexical (TF-IDF) sobre as características e LLM para responder e pedir esclarecimentos. Inclui o dataset builder, que enriquece os dados via LLM.</p>
 					<div class="project-links">
-						<a href="projetos/assistente-aves-rag.html">Detalhes →</a>
-						<a href="https://elladarte-avesrag-assistant.streamlit.app/" target="_blank" rel="noopener noreferrer">Aplicação →</a>
-							<a href="https://github.com/rafaelladuarte/avesrag-assistant" target="_blank" rel="noopener noreferrer">Código →</a>
-							<a href="https://github.com/rafaelladuarte/avesrag-dataset-builder" target="_blank" rel="noopener noreferrer">Dataset builder →</a>
+						<a href="projetos/assistente-aves-rag.html" aria-label="Detalhes: Assistente de identificação de Aves">Detalhes →</a>
+						<a href="https://elladarte-avesrag-assistant.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Aplicação: Assistente de identificação de Aves">Aplicação →</a>
+							<a href="https://github.com/rafaelladuarte/avesrag-assistant" target="_blank" rel="noopener noreferrer" aria-label="Código: Assistente de identificação de Aves">Código →</a>
+							<a href="https://github.com/rafaelladuarte/avesrag-dataset-builder" target="_blank" rel="noopener noreferrer" aria-label="Dataset builder: Assistente de identificação de Aves">Dataset builder →</a>
 					</div>					</div>
 				</div>
 
@@ -113,8 +114,8 @@
 					<h3>Plataforma de Gestão de Acervo e Leitura Pessoal</h3>
 					<p>Plataforma de gestão de acervo pessoal, com API em FastAPI e frontend em Django, publicada no ar.</p>
 					<div class="project-links">
-						<a href="projetos/biblioteca-pessoal.html">Detalhes →</a>
-						<a href="https://booktrack-app.onrender.com/" target="_blank" rel="noopener noreferrer">Aplicação →</a>
+						<a href="projetos/biblioteca-pessoal.html" aria-label="Detalhes: Plataforma de Gestão de Acervo e Leitura Pessoal">Detalhes →</a>
+						<a href="https://booktrack-app.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Aplicação: Plataforma de Gestão de Acervo e Leitura Pessoal">Aplicação →</a>
 					</div>					</div>
 				</div>
 
@@ -130,8 +131,8 @@
 						dados.
 					</p>
 					<div class="project-links">
-						<a href="projetos/pipeline-dados-cnpj.html">Detalhes →</a>
-						<a href="https://github.com/elladarte/thedatagirl_hackathon" target="_blank" rel="noopener noreferrer">Código →</a>
+						<a href="projetos/pipeline-dados-cnpj.html" aria-label="Detalhes: Pipeline de Dados de Empresas (CNPJ)">Detalhes →</a>
+						<a href="https://github.com/elladarte/thedatagirl_hackathon" target="_blank" rel="noopener noreferrer" aria-label="Código: Pipeline de Dados de Empresas (CNPJ)">Código →</a>
 					</div>					</div>
 				</div>
 
@@ -144,8 +145,8 @@
 					<h3>Pipeline de Dados de Arboviroses</h3>
 					<p>Pipeline em arquitetura Medallion com PySpark e Delta Lake para dados de arboviroses (dengue, zika e chikungunya) no Brasil; camada Bronze concluída, integração com dados climáticos planejada.</p>
 					<div class="project-links">
-						<a href="projetos/pipeline-dados-arboviroses.html">Detalhes →</a>
-						<a href="https://github.com/rafaelladuarte/arbovirosis-data-pipeline" target="_blank" rel="noopener noreferrer">Código →</a>
+						<a href="projetos/pipeline-dados-arboviroses.html" aria-label="Detalhes: Pipeline de Dados de Arboviroses">Detalhes →</a>
+						<a href="https://github.com/rafaelladuarte/arbovirosis-data-pipeline" target="_blank" rel="noopener noreferrer" aria-label="Código: Pipeline de Dados de Arboviroses">Código →</a>
 					</div>					</div>
 				</div>
 
@@ -159,9 +160,9 @@
 					<p>Site estático de receitas com busca e filtros, gerador de cardápio semanal sem repetição de pratos e
 						calendário de safra do Sudeste, rodando inteiramente no navegador a partir de arquivos JSON.</p>
 					<div class="project-links">
-						<a href="projetos/caderno-receitas.html">Detalhes →</a>
-						<a href="https://rafaelladuarte.github.io/receitas-harmonia/" target="_blank" rel="noopener noreferrer">Aplicação →</a>
-						<a href="https://github.com/rafaelladuarte/receitas-harmonia" target="_blank" rel="noopener noreferrer">Código →</a>
+						<a href="projetos/caderno-receitas.html" aria-label="Detalhes: Caderno de Receitas e Cardápio Semanal">Detalhes →</a>
+						<a href="https://rafaelladuarte.github.io/receitas-harmonia/" target="_blank" rel="noopener noreferrer" aria-label="Aplicação: Caderno de Receitas e Cardápio Semanal">Aplicação →</a>
+						<a href="https://github.com/rafaelladuarte/receitas-harmonia" target="_blank" rel="noopener noreferrer" aria-label="Código: Caderno de Receitas e Cardápio Semanal">Código →</a>
 					</div>					</div>
 				</div>
 
@@ -176,6 +177,7 @@
 		</div>
 	</footer>
 
+<script src="js/nav.js" defer></script>
 </body>
 
 </html>
