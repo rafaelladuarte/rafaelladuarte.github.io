@@ -179,6 +179,8 @@ section{padding:100px 0;}
   border:1px solid var(--line); padding:16px 20px; transition: border-color .15s ease;
 }
 .cert-card:hover{border-color:var(--wine);}
+.cert-card .cert-logo{width:48px; height:48px; object-fit:contain; flex-shrink:0;}
+.cert-card .cert-info{flex:1; min-width:0;}
 .cert-card .cert-name{font-size:15px; font-weight:600; color:var(--ink);}
 .cert-card .cert-issuer{font-size:13px; color:var(--ink-soft); margin-top:2px;}
 .cert-card .cert-link{
